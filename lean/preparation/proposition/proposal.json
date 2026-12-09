@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Read a stack word $w$ from top to bottom. It contains $1\\underline{23}$ if some positions $i<j<j+1\\le |w|$ satisfy $w_i<w_j<w_{j+1}$. The underline requires the last two positions of the occurrence to be adjacent.",
+      "id": "vincular-containment",
+      "lean_fragment": "def zhaoContains1Dash23 (stack : List ℕ) : Prop :=\n  ∃ i : Fin stack.length, ∃ j : Fin stack.length,\n    i.val < j.val ∧ j.val + 1 < stack.length ∧\n      stack[i.val]! < stack[j.val]! ∧ stack[j.val]! < stack[j.val + 1]!",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Process $\\tau\\in\\mathfrak{S}_n$ from left to right with an initially empty stack. Push the next entry if the resulting stack avoids $1\\underline{23}$. Otherwise pop the top entry to the output and retry the same input entry. After the input is exhausted, pop the remaining stack to the output. Denote the resulting permutation by $\\operatorname{SC}_{1\\underline{23}}(\\tau)$.",
+      "id": "right-greedy-stack",
+      "lean_fragment": "def zhaoPush1Dash23 (x : ℕ) : List ℕ → List ℕ × List ℕ\n  | [] => ([], [x])\n  | top :: rest =>\n    if zhaoContains1Dash23 (x :: top :: rest) then\n      let next := zhaoPush1Dash23 x rest\n      (top :: next.1, next.2)\n    else ([], x :: top :: rest)\n\n/-- Process the remaining input from left to right, then drain the stack. -/\ndef zhaoProcess1Dash23 : List ℕ → List ℕ → List ℕ\n  | [], stack => stack\n  | x :: input, stack =>\n    let next := zhaoPush1Dash23 x stack\n    next.1 ++ zhaoProcess1Dash23 input next.2\n\ndef zhaoStack1Dash23 (input : List ℕ) : List ℕ :=\n  zhaoProcess1Dash23 input []",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\bigl|\\{\\tau\\in\\mathfrak{S}_n:\\operatorname{SC}_{1\\underline{23}}(\\tau)=\\pi\\}\\bigr|",
+      "id": "permutation-fibre",
+      "lean_fragment": "def zhaoFibre1Dash23 (n : ℕ) (output : List ℕ) : Finset (List ℕ) :=\n  (((List.range' 1 n).permutations').filter (fun input =>\n    zhaoStack1Dash23 input == output)).toFinset",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove that for every integer $n\\ge 2$,\n$$\n\\max_{\\pi\\in\\mathfrak{S}_n}\n\\bigl|\\{\\tau\\in\\mathfrak{S}_n:\\operatorname{SC}_{1\\underline{23}}(\\tau)=\\pi\\}\\bigr|\n=2^{n-2}.\n$$",
+      "id": "attained-maximum",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    (∃ output : List ℕ, output.Perm (List.range' 1 n) ∧\n      (zhaoFibre1Dash23 n output).card = 2 ^ (n - 2)) ∧\n    ∀ output : List ℕ, output.Perm (List.range' 1 n) →\n      (zhaoFibre1Dash23 n output).card ≤ 2 ^ (n - 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dd13ad3be09d3762752313014e6838d0205677f6",
+  "reading": {
+    "en": {
+      "contribution": "Lean encodes adjacent positions, right-greedy processing, finite permutation fibres and the attained maximum formula. The accompanying disproof transports the pinned counterexample to the frozen proposition.",
+      "credit": "William Zhao posed Conjecture 4.14 in arXiv:2410.17057v1 on 19 October 2024 and proved attainment of the proposed size in Lemma 4.15. Lemma 2.1 credits Defant and Zheng for complement conjugacy. The fixed TrureTuring declaration resultMaximum refutes the conjecture.",
+      "motivation": "The conjecture asks for the exact worst-case size of a single output fibre of the right-greedy stack using the 1-23 vincular pattern, separately at every length n≥2.",
+      "statement": "Let $\\mathfrak{S}_n$ be the permutations of $\\{1,\\dots,n\\}$. Read a stack word $w$ from top to bottom. It contains $1\\underline{23}$ if some positions $i<j<j+1\\le |w|$ satisfy $w_i<w_j<w_{j+1}$. The underline requires the last two positions of the occurrence to be adjacent.\n\nProcess $\\tau\\in\\mathfrak{S}_n$ from left to right with an initially empty stack. Push the next entry if the resulting stack avoids $1\\underline{23}$. Otherwise pop the top entry to the output and retry the same input entry. After the input is exhausted, pop the remaining stack to the output. Denote the resulting permutation by $\\operatorname{SC}_{1\\underline{23}}(\\tau)$.\n\nProve or disprove that for every integer $n\\ge 2$,\n$$\n\\max_{\\pi\\in\\mathfrak{S}_n}\n\\bigl|\\{\\tau\\in\\mathfrak{S}_n:\\operatorname{SC}_{1\\underline{23}}(\\tau)=\\pi\\}\\bigr|\n=2^{n-2}.\n$$",
+      "title": "Maximum preimage count for 1-23-avoiding stack sorting (Zhao’s Conjecture 4.14)"
+    },
+    "zh": {
+      "contribution": "Lean 给出模式邻接条件、右贪心栈操作、排列原像有限集以及候选最大值的达到和上界条件。配套解答把固定上游的反例用于冻结命题。",
+      "credit": "William Zhao 于 2024 年 10 月 19 日在 arXiv:2410.17057v1 提出猜想 4.14，并在引理 4.15 证明候选原像数可达到。引理 2.1 将取补共轭归于 Defant 与 Zheng。TrureTuring 的固定声明 resultMaximum 给出否证。",
+      "motivation": "猜想询问长度至少为二时，避免邻接模式 1-23 的右贪心栈映射的单个输出最多有多少个原像。",
+      "statement": "设 $\\mathfrak{S}_n$ 是 $\\{1,\\dots,n\\}$ 的全体排列。从栈顶向栈底读出栈内序列 $w$。若存在位置 $i<j<j+1\\le |w|$ 满足 $w_i<w_j<w_{j+1}$，就称 $w$ 含有模式 $1\\underline{23}$。下划线要求该模式出现时后两个位置相邻。\n\n从左到右将 $\\tau\\in\\mathfrak{S}_n$ 输入一个初始为空的栈。若下一个元素入栈后栈内仍避免 $1\\underline{23}$，就压入该元素。否则将栈顶弹至输出序列，再尝试压入同一个输入元素。输入用尽后，依次将栈中剩余元素弹至输出序列。将所得排列记为 $\\operatorname{SC}_{1\\underline{23}}(\\tau)$。\n\n证明或否证对每个整数 $n\\ge 2$，都有\n$$\n\\max_{\\pi\\in\\mathfrak{S}_n}\n\\bigl|\\{\\tau\\in\\mathfrak{S}_n:\\operatorname{SC}_{1\\underline{23}}(\\tau)=\\pi\\}\\bigr|\n=2^{n-2}.\n$$",
+      "title": "避免 1-23 的栈排序映射的最大原像数（Zhao 猜想 4.14）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-061856-1583-ZhaoVincularStackMaximumPreimages",
+  "review_scope": {
+    "boundary_cases": "At n=2 the stack cannot contain a three-position occurrence. It reverses both orderings of 1 and 2, so both fibres have cardinality 1=2^0. For n≥2 natural subtraction computes the ordinary nonnegative exponent.",
+    "correspondence": {
+      "conclusion": "For each n, one output fibre attains 2^(n−2) and every output fibre has size at most 2^(n−2), yielding the exact maximum asserted in the conjecture.",
+      "correspondence": "List.Perm to the one-based range gives exactly S_n. The stack equations match the greedy push, pop and drain rule. Complementing each entry maps the first stack to the second and identifies corresponding fibres, so the first maximum formula implies the full printed equality.",
+      "definitions": "The relative order and underlining rules in §2.1 and the right-greedy example in Figure 4 determine containment and processing. A fibre filters the permutation enumeration by exact output equality.",
+      "hypotheses": "The input and output belong to S_n and the integer length satisfies n≥2. The finite word representation uses one-based entry values and zero-based stack positions, preserving all order and adjacency conditions.",
+      "reviewer": "site-review-RIqG04rys7gQeKJvWs2vpAi8hSpBHhaUx5lAb71_Ofc",
+      "scope": "The proposition is the 1-23 maximum in Conjecture 4.14 and determines its complementary maximum. Lemma 4.15 gives the proposed size for one output. Conjecture 4.19 and the two clauses of Conjecture 5.2 ask for different properties.",
+      "source_statement": "William Zhao, arXiv:2410.17057v1, §4.1.4, Conjecture 4.14, printed and PDF p. 17, asserts that the maxima for the 1-23 and 3-21 maps are both 2^(n−2) for n≥2. Section 5, p. 20 repeats the 1-23 equality."
+    },
+    "dependencies": "The target uses Mathlib’s bounded indexing, list permutations and finite set cardinality. The two-map equivalence uses complement conjugacy from Lemma 2.1. The counterexample is independently checked via the fixed TrureTuring result.",
+    "domains": "All integer lengths n≥2 and one-line permutations of 1 through n. Preimage membership refers to an input in the same permutation set as the output used in the maximum.",
+    "nonvacuity": "Every S_n is nonempty, and Lemma 4.15 gives an output attaining the proposed fibre cardinality at every admissible length. The upper-bound conjunct remains substantive, as shown by the larger fibre at n=9.",
+    "preparer": "site-publication-dd13ad3be09d3762752313014e6838d0205677f6",
+    "reviewer": "site-review-RIqG04rys7gQeKJvWs2vpAi8hSpBHhaUx5lAb71_Ofc",
+    "source_sha256": "c6e053f7e14392839a9f2ff568630c7b8ac1ad3922d4c14745baffbc7d07b3b5",
+    "target_digest": "d354af6f65e45505de43f2527481bed5e9e23c441e03f1c5e470086bb14bfe4e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "William Zhao"
+    ],
+    "locator": "arXiv:2410.17057v1, §4.1.4, Conjecture 4.14, printed and PDF p. 17, the maximum for the first map in the displayed equality. §5, p. 20 restates that maximum.",
+    "path": "README.md",
+    "prior_credit": "William Zhao stated the conjecture and exhibited an output with the proposed fibre size in Lemma 4.15. The cited TrureTuring result refutes the conjecture at length 9.",
+    "revision": "dd13ad3be09d3762752313014e6838d0205677f6",
+    "sha256": "c6e053f7e14392839a9f2ff568630c7b8ac1ad3922d4c14745baffbc7d07b3b5"
+  },
+  "source_digest": "c6e053f7e14392839a9f2ff568630c7b8ac1ad3922d4c14745baffbc7d07b3b5",
+  "sources": {
+    "README.md": {
+      "sha256": "c6e053f7e14392839a9f2ff568630c7b8ac1ad3922d4c14745baffbc7d07b3b5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.List.Permutation\nimport Mathlib.Data.Finset.Card\n\n/-- Read the stack from top to bottom. In 1-23 the last two positions are adjacent. -/\ndef zhaoContains1Dash23 (stack : List ℕ) : Prop :=\n  ∃ i : Fin stack.length, ∃ j : Fin stack.length,\n    i.val < j.val ∧ j.val + 1 < stack.length ∧\n      stack[i.val]! < stack[j.val]! ∧ stack[j.val]! < stack[j.val + 1]!\n\ninstance (stack : List ℕ) : Decidable (zhaoContains1Dash23 stack) := by\n  unfold zhaoContains1Dash23\n  infer_instance\n\n/-- Push if the proposed stack avoids 1-23. Otherwise emit the top and retry. -/\ndef zhaoPush1Dash23 (x : ℕ) : List ℕ → List ℕ × List ℕ\n  | [] => ([], [x])\n  | top :: rest =>\n    if zhaoContains1Dash23 (x :: top :: rest) then\n      let next := zhaoPush1Dash23 x rest\n      (top :: next.1, next.2)\n    else ([], x :: top :: rest)\n\n/-- Process the remaining input from left to right, then drain the stack. -/\ndef zhaoProcess1Dash23 : List ℕ → List ℕ → List ℕ\n  | [], stack => stack\n  | x :: input, stack =>\n    let next := zhaoPush1Dash23 x stack\n    next.1 ++ zhaoProcess1Dash23 input next.2\n\ndef zhaoStack1Dash23 (input : List ℕ) : List ℕ :=\n  zhaoProcess1Dash23 input []\n\n/-- The inputs in S_n whose image is the given output. -/\ndef zhaoFibre1Dash23 (n : ℕ) (output : List ℕ) : Finset (List ℕ) :=\n  (((List.range' 1 n).permutations').filter (fun input =>\n    zhaoStack1Dash23 input == output)).toFinset\n\n/-- The first map in William Zhao's Conjecture 4.14, arXiv:2410.17057v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    (∃ output : List ℕ, output.Perm (List.range' 1 n) ∧\n      (zhaoFibre1Dash23 n output).card = 2 ^ (n - 2)) ∧\n    ∀ output : List ℕ, output.Perm (List.range' 1 n) →\n      (zhaoFibre1Dash23 n output).card ≤ 2 ^ (n - 2)\n",
+    "state": "preparing",
+    "target_digest": "d354af6f65e45505de43f2527481bed5e9e23c441e03f1c5e470086bb14bfe4e"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A stack with at most two entries cannot realize i<j<j+1. A stack of length three witnesses the pattern precisely when its three entries increase from top to bottom.",
+      "clause": "vincular-containment",
+      "conclusion": "A witness is exactly an increasing subsequence of three entries whose second and third positions are consecutive, with unrestricted separation of the first and second positions.",
+      "definitions": "Zhao defines occurrence by order isomorphism and underlined adjacency in §2.1, pp. 3–4. Translating the manuscript’s one-based positions to zero-based positions gives the two strict inequalities and the in-bounds adjacent third entry.",
+      "dependencies": "The Fin types and j+1 bound keep all three getElem! accesses in range, so the default value plays no role. The finite quantifiers and natural number comparisons admit the decision procedure used by Push.",
+      "hypotheses": "The word is read top to bottom, so its head is at position zero. At each stage its letters are drawn without repetitions from the input permutation as the stack only receives and emits existing letters.",
+      "nonvacuity": "The word [1,4,2,3] has the occurrence [1,2,3] with a gap after the first entry. The word [2,3,1,4] has a classical 123 occurrence at positions 1,2,4, and no 1-23 occurrence because neither adjacent pair can complete an increasing triple.",
+      "quantifiers": "The two existential Fin indices range over the positions of the stack. The third position is fixed as j+1, with j+1 strictly below the stack length in zero-based indexing.",
+      "scope_and_credit": "The adjacency choice comes from William Zhao’s §§1 and 2.1 and the actual underline under 23 in the first subscript of Conjecture 4.14. The complement reverses the inequalities while retaining the same adjacent positions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty stack accepts the pending entry immediately. An empty input drains the current stack. Hence at length two no push is blocked and the machine reverses either input permutation.",
+      "clause": "right-greedy-stack",
+      "conclusion": "The processing function appends emitted letters before processing the next input. Returning the pending stack when the input is empty drains it in top-to-bottom order and preserves each input entry once.",
+      "definitions": "The proposed stack is x :: top :: rest. A forbidden occurrence causes the old top to be emitted and the same x to be tried on rest. On success the step emits nothing and retains the proposed stack.",
+      "dependencies": "Structural recursion on the stack implements repeated pops, while structural recursion on the input consumes each letter after its push. List concatenation maintains the chronological order of emitted letters.",
+      "hypotheses": "The machine begins at the empty word. Its first component records emitted letters in order, while the second holds the stack with its top at the head. A recursive retry shortens the stack by one.",
+      "nonvacuity": "Figure 4 sends 514362 to 632415. Before pushing 6, the proposed [6,3,4,1,5] avoids 1-23. When 2 is pending, the adjacent 3,4 in [2,6,3,4,1,5] forces a pop of 6, then the same adjacent pair forces a pop of 3. The resulting push gives [2,4,1,5], which drains after the prefix 6,3.",
+      "quantifiers": "For each next input x and current stack, zhaoPush1Dash23 returns the prefix emitted before pushing x and the resulting stack. zhaoProcess1Dash23 iterates this step over the whole input.",
+      "scope_and_credit": "Zhao’s introduction and Figure 4 fix the right-greedy convention for the map with 23 underlined. Section 2.1 distinguishes the input, stack and output. This target uses the resulting single-stack map.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=2 the two output words [1,2] and [2,1] have one preimage each by reversal. At any size the filter yields the empty set for an output never attained by the map.",
+      "clause": "permutation-fibre",
+      "conclusion": "Taking toFinset and then card counts exactly the distinct input permutations mapping to the specified output. This is the cardinality of the inverse image in the displayed conjecture.",
+      "definitions": "List.range' 1 n contains exactly the n successive entries from 1. Membership in permutations' is precisely List.Perm to that list. The equality filter selects the inputs sent to the given output.",
+      "dependencies": "The correspondence uses List.mem_permutations', the lawful Boolean equality on lists of naturals and List.mem_toFinset. Finset cardinality counts elements independently of enumeration order.",
+      "hypotheses": "A List.Perm witness requires every value to occur with the same multiplicity as in the range, so the domain excludes repetitions and out-of-range entries. The stack push and pop rules preserve the multiset of letters.",
+      "nonvacuity": "For any n the identity input is included among the enumerated lists, and the fibre of its image contains it. Lemma 4.15 supplies the specific attained size 2^(n−2) for n≥2.",
+      "quantifiers": "For each natural size n and output word, the filter ranges over every input list permuting [1,…,n]. The enclosing target additionally requires output membership in that same permutation domain.",
+      "scope_and_credit": "This is the fibre in Zhao’s §4.1.4, p. 17. The proof of Lemma 4.15 on pp. 17–18 identifies its elements for the particular output (n−1)…1n by reverse-layered permutations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=2 the exponent is zero and the maximum is one, as checked on both permutations. The lower bound on n makes Lean natural subtraction agree with the ordinary exponent n−2 throughout the domain.",
+      "clause": "attained-maximum",
+      "conclusion": "Both conjuncts use 2^(n−2). The first supplies attainment and the second supplies the uniform upper bound, which together give the maximum equality on p. 17.",
+      "definitions": "On the finite nonempty set S_n, a natural m equals the maximum of the fibre cardinalities exactly when a fibre has cardinality m and every fibre has cardinality at most m.",
+      "dependencies": "Complementing values by x↦n+1−x is an involution of S_n. By Lemma 2.1 it conjugates the two maps and matches each fibre bijectively with the fibre at the complementary output, preserving attainment and upper bounds.",
+      "hypotheses": "The domain is all natural lengths satisfying 2 ≤ n, equivalent to the positive integer lengths specified by Zhao. Both the attaining permutation and each universally quantified output permute [1,…,n].",
+      "nonvacuity": "Lemma 4.15 already gives an output with exactly 2^(n−2) preimages for every n≥2. At n=9 the fixed later result exhibits 129 distinct preimages of 765432819, falsifying the asserted upper bound 128.",
+      "quantifiers": "The target quantifies over every n≥2. For each n it requires some output permutation at the proposed count and requires the proposed upper bound at every output permutation.",
+      "scope_and_credit": "William Zhao posed both equalities in Conjecture 4.14 and restated the first in §5, p. 20. TrureTuring’s pinned resultMaximum is the subsequent refutation. The unique maximizer and both assertions of Conjecture 5.2 have separate statements.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0385dabad4c6000cd06571faa74edc1e911462d88c8e878f071510676043b639",
+  "repository": "lean4human/L4H-20261209-061856-1583-ZhaoVincularStackMaximumPreimages",
+  "reviewer_operation": "site-review-RIqG04rys7gQeKJvWs2vpAi8hSpBHhaUx5lAb71_Ofc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "William Zhao’s fixed arXiv v1 Conjecture 4.14, §4.1.4 on p. 17, uses n≥2 and gives two equal maxima, over S_n, for the patterns with 23 and 21 underlined respectively. Section 2.1 fixes relative order and adjacency, and Figure 4 distinguishes the right-greedy 1-23 map from the classical and other vincular maps. In Lean, the bounded indices implement that test, structural recursion implements the same pushes and pops, and the filter of all permutations counts exactly the finite input fibre. The two conjuncts express attainment and an upper bound at the stated value, over exactly the specified output domain. Complementing entries preserves adjacency and reverses comparisons, and Lemma 2.1 shows that it commutes with both stack operations after switching patterns. Its involution therefore bijects fibres and gives equal maxima. This accounts for both maps in the original, with the first also restated on p. 20. Lemma 4.15 proves the proposed count for one output. The later length-nine refutation is credited separately to its fixed TrureTuring declaration. The unique-maximizer claim and both second-largest assertions concern separate targets.",
+  "source_digest": "c6e053f7e14392839a9f2ff568630c7b8ac1ad3922d4c14745baffbc7d07b3b5",
+  "target_id": "proposition"
+}
