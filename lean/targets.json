@@ -24,6 +24,30 @@
           "value": "这个公式若成立，便会给出各排列长度下该栈映射的一个输出所能拥有的原像数的最优统一上界。"
         }
       },
+      "review": {
+        "boundary_cases": "At n=2 the stack cannot contain a three-position occurrence. It reverses both orderings of 1 and 2, so both fibres have cardinality 1=2^0. For n≥2 natural subtraction computes the ordinary nonnegative exponent.",
+        "correspondence": {
+          "conclusion": "For each n, one output fibre attains 2^(n−2) and every output fibre has size at most 2^(n−2), yielding the exact maximum asserted in the conjecture.",
+          "correspondence": "List.Perm to the one-based range gives exactly S_n. The stack equations match the greedy push, pop and drain rule. Complementing each entry maps the first stack to the second and identifies corresponding fibres, so the first maximum formula implies the full printed equality.",
+          "definitions": "The relative order and underlining rules in §2.1 and the right-greedy example in Figure 4 determine containment and processing. A fibre filters the permutation enumeration by exact output equality.",
+          "hypotheses": "The input and output belong to S_n and the integer length satisfies n≥2. The finite word representation uses one-based entry values and zero-based stack positions, preserving all order and adjacency conditions.",
+          "reviewer": "site-review-RIqG04rys7gQeKJvWs2vpAi8hSpBHhaUx5lAb71_Ofc",
+          "scope": "The proposition is the 1-23 maximum in Conjecture 4.14 and determines its complementary maximum. Lemma 4.15 gives the proposed size for one output. Conjecture 4.19 and the two clauses of Conjecture 5.2 ask for different properties.",
+          "source_statement": "William Zhao, arXiv:2410.17057v1, §4.1.4, Conjecture 4.14, printed and PDF p. 17, asserts that the maxima for the 1-23 and 3-21 maps are both 2^(n−2) for n≥2. Section 5, p. 20 repeats the 1-23 equality."
+        },
+        "dependencies": "The target uses Mathlib’s bounded indexing, list permutations and finite set cardinality. The two-map equivalence uses complement conjugacy from Lemma 2.1. The counterexample is independently checked via the fixed TrureTuring result.",
+        "domains": "All integer lengths n≥2 and one-line permutations of 1 through n. Preimage membership refers to an input in the same permutation set as the output used in the maximum.",
+        "evidence": {
+          "audit_sha256": "ef4138347895b8d0777678a7e78a48c9f7f85b6d4e4235fb55a685f55c2f43f1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0385dabad4c6000cd06571faa74edc1e911462d88c8e878f071510676043b639"
+        },
+        "nonvacuity": "Every S_n is nonempty, and Lemma 4.15 gives an output attaining the proposed fibre cardinality at every admissible length. The upper-bound conjunct remains substantive, as shown by the larger fibre at n=9.",
+        "preparer": "site-publication-dd13ad3be09d3762752313014e6838d0205677f6",
+        "reviewer": "site-review-RIqG04rys7gQeKJvWs2vpAi8hSpBHhaUx5lAb71_Ofc",
+        "source_sha256": "c6e053f7e14392839a9f2ff568630c7b8ac1ad3922d4c14745baffbc7d07b3b5",
+        "target_digest": "d354af6f65e45505de43f2527481bed5e9e23c441e03f1c5e470086bb14bfe4e"
+      },
       "source": {
         "authors": [
           "William Zhao"
@@ -34,7 +58,7 @@
         "revision": "dd13ad3be09d3762752313014e6838d0205677f6",
         "sha256": "c6e053f7e14392839a9f2ff568630c7b8ac1ad3922d4c14745baffbc7d07b3b5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d354af6f65e45505de43f2527481bed5e9e23c441e03f1c5e470086bb14bfe4e"
     }
   }
