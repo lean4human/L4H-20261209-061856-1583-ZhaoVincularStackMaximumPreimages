@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-061856-1583-ZhaoVincularStackMaximumPreimages",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\mathfrak{S}_n$ be the permutations of $\\{1,\\dots,n\\}$. Read a stack word $w$ from top to bottom. It contains $1\\underline{23}$ if some positions $i<j<j+1\\le |w|$ satisfy $w_i<w_j<w_{j+1}$. The underline requires the last two positions of the occurrence to be adjacent.\n\nProcess $\\tau\\in\\mathfrak{S}_n$ from left to right with an initially empty stack. Push the next entry if the resulting stack avoids $1\\underline{23}$. Otherwise pop the top entry to the output and retry the same input entry. After the input is exhausted, pop the remaining stack to the output. Denote the resulting permutation by $\\operatorname{SC}_{1\\underline{23}}(\\tau)$.\n\nProve or disprove that for every integer $n\\ge 2$,\n$$\n\\max_{\\pi\\in\\mathfrak{S}_n}\n\\bigl|\\{\\tau\\in\\mathfrak{S}_n:\\operatorname{SC}_{1\\underline{23}}(\\tau)=\\pi\\}\\bigr|\n=2^{n-2}.\n$$",
+          "title": "Maximum preimage count for 1-23-avoiding stack sorting (Zhao’s Conjecture 4.14)",
+          "value": "The proposed formula would give a sharp uniform bound on how many inputs a single output can have under this stack map at each length."
+        },
+        "zh": {
+          "statement": "设 $\\mathfrak{S}_n$ 是 $\\{1,\\dots,n\\}$ 的全体排列。从栈顶向栈底读出栈内序列 $w$。若存在位置 $i<j<j+1\\le |w|$ 满足 $w_i<w_j<w_{j+1}$，就称 $w$ 含有模式 $1\\underline{23}$。下划线要求该模式出现时后两个位置相邻。\n\n从左到右将 $\\tau\\in\\mathfrak{S}_n$ 输入一个初始为空的栈。若下一个元素入栈后栈内仍避免 $1\\underline{23}$，就压入该元素。否则将栈顶弹至输出序列，再尝试压入同一个输入元素。输入用尽后，依次将栈中剩余元素弹至输出序列。将所得排列记为 $\\operatorname{SC}_{1\\underline{23}}(\\tau)$。\n\n证明或否证对每个整数 $n\\ge 2$，都有\n$$\n\\max_{\\pi\\in\\mathfrak{S}_n}\n\\bigl|\\{\\tau\\in\\mathfrak{S}_n:\\operatorname{SC}_{1\\underline{23}}(\\tau)=\\pi\\}\\bigr|\n=2^{n-2}.\n$$",
+          "title": "避免 1-23 的栈排序映射的最大原像数（Zhao 猜想 4.14）",
+          "value": "这个公式若成立，便会给出各排列长度下该栈映射的一个输出所能拥有的原像数的最优统一上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "William Zhao"
+        ],
+        "locator": "arXiv:2410.17057v1, §4.1.4, Conjecture 4.14, printed and PDF p. 17, the maximum for the first map in the displayed equality. §5, p. 20 restates that maximum.",
+        "path": "README.md",
+        "prior_credit": "William Zhao stated the conjecture and exhibited an output with the proposed fibre size in Lemma 4.15. The cited TrureTuring result refutes the conjecture at length 9.",
+        "revision": "dd13ad3be09d3762752313014e6838d0205677f6",
+        "sha256": "c6e053f7e14392839a9f2ff568630c7b8ac1ad3922d4c14745baffbc7d07b3b5"
+      },
+      "state": "preparing",
+      "target_digest": "d354af6f65e45505de43f2527481bed5e9e23c441e03f1c5e470086bb14bfe4e"
+    }
+  }
 }
